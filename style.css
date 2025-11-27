@@ -1,0 +1,112 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #91b2b5, #c7d2e1);
+    margin: 0;
+    padding: 0;
+}
+
+/* Main Card */
+.container {
+    width: 80%;
+    max-width: 750px;
+    margin: 60px auto;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 18px;
+    box-shadow: 0px 12px 30px rgba(255, 255, 255, 0.15);
+    animation: slideUp 1.2s ease-out;
+}
+
+/* Title Animation */
+.title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #160b0b;
+    animation: glow 2s infinite alternate ease-in-out;
+}
+
+/* Section Titles */
+h2 {
+    border-left: 4px solid #0a0d13;
+    padding-left: 10px;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+/* Paragraph Fade */
+p {
+    line-height: 1.7;
+    animation: fadeIn 2s;
+}
+
+/* Skills Style */
+.skills {
+    list-style: none;
+    padding: 0;
+}
+
+.skills li {
+    background: #4a525b;
+    color: white;
+    margin: 10px 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+/* Skill Progress Animation */
+.skills li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 100%;
+    width: 0%;
+    background: rgba(255,255,255,0.25);
+    transition: width 1.2s ease-out;
+}
+
+.skills li:hover {
+    transform: scale(1.07);
+    background: #003bbf;
+}
+
+.skills li:hover::after {
+    width: attr(data-skill);
+}
+
+/* Contact Button */
+.contact a {
+    display: inline-block;
+    margin-top: 5px;
+    background: #574f4f;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform .3s, background .3s;
+}
+
+.contact a:hover {
+    background: #0016bf;
+    transform: translateY(-3px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0px 0px 10px #0a70ff; }
+    to { text-shadow: 0px 0px 20px #003bbf; }
+}
